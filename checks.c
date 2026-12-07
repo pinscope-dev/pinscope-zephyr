@@ -34,6 +34,14 @@ BUILD_ASSERT(CONFIG_NET_MAX_CONN >= 6,
              "Pinscope needs CONFIG_NET_MAX_CONN of at least 6: the tunnel, a local server, "
              "the stream to it, DHCP and DNS");
 
+/* The post-quantum handshake takes about 11 KB from malloc() for the moment
+ * of connecting (ML-KEM's buffers and the handshake messages). */
+#if defined(CONFIG_PINSCOPE_PQ) && (!defined(CONFIG_COMMON_LIBC_MALLOC) || \
+    (CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE >= 0 && CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE < 16384))
+#error "The post-quantum handshake (CONFIG_PINSCOPE_PQ) needs malloc() with at least 16 KB: \
+set CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE=-1 (all free RAM) or 16384 or more in prj.conf."
+#endif
+
 #if defined(CONFIG_PINSCOPE_CRASH_CAPTURE) && defined(CONFIG_XTENSA) && !defined(CONFIG_XTENSA_ENABLE_BACKTRACE)
 #warning "Pinscope: crash reports on Xtensa carry a backtrace only with CONFIG_XTENSA_ENABLE_BACKTRACE=y"
 #endif

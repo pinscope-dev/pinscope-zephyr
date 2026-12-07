@@ -26,6 +26,8 @@ if(CONFIG_PINSCOPE)
     ps_port_zephyr.c
     checks.c
   )
+  # ML-KEM (mlkem-native, in ../mlkem next to the core folder) for the post-quantum handshake.
+  zephyr_library_sources_ifdef(CONFIG_PINSCOPE_PQ ${PINSCOPE_CORE}/ps_mlkem.c)
   zephyr_library_sources_ifdef(CONFIG_PINSCOPE_AUTOSTART autostart.c)
   zephyr_library_sources_ifdef(CONFIG_ENTROPY_PINSCOPE_RP2040_ROSC drivers/entropy_rp2040_rosc.c)
   zephyr_include_directories(${PINSCOPE_CORE})

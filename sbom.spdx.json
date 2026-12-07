@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "pinscope-zephyr-0.2.5",
-  "documentNamespace": "https://pinscope.dev/spdx/pinscope-zephyr-0.2.5-9ab9c82b-b915-5b7a-97d4-03eafb59e310",
+  "name": "pinscope-zephyr-0.3.0",
+  "documentNamespace": "https://pinscope.dev/spdx/pinscope-zephyr-0.3.0-69bf669e-392a-5413-a5fb-326e37aa8666",
   "creationInfo": {
-    "created": "2026-11-08T18:34:04Z",
+    "created": "2026-12-07T19:27:59Z",
     "creators": [
       "Organization: Pinscope (security@pinscope.dev)",
       "Tool: component-sbom.py"
@@ -15,9 +15,9 @@
     {
       "SPDXID": "SPDXRef-Pinscope",
       "name": "pinscope-zephyr",
-      "versionInfo": "0.2.5",
+      "versionInfo": "0.3.0",
       "supplier": "Organization: Pinscope (security@pinscope.dev)",
-      "downloadLocation": "git+https://github.com/pinscope-dev/pinscope-zephyr.git@v0.2.5",
+      "downloadLocation": "git+https://github.com/pinscope-dev/pinscope-zephyr.git@v0.3.0",
       "homepage": "https://pinscope.dev",
       "licenseConcluded": "LicenseRef-Pinscope-Device-1.0",
       "licenseDeclared": "LicenseRef-Pinscope-Device-1.0",
@@ -28,7 +28,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:github/pinscope-dev/pinscope-zephyr@v0.2.5"
+          "referenceLocator": "pkg:github/pinscope-dev/pinscope-zephyr@v0.3.0"
         }
       ]
     },
@@ -59,6 +59,19 @@
       "comment": "Adapted into src/ps_crypto.c. ChaCha20 and the AEAD follow RFC 8439, SHA-256 FIPS 180-4, written for Pinscope."
     },
     {
+      "SPDXID": "SPDXRef-mlkem-native",
+      "name": "mlkem-native",
+      "versionInfo": "9c2fea3bb17466452ed5296c476bdf5e0e185822",
+      "originator": "Organization: PQ Code Package (Linux Foundation)",
+      "supplier": "Organization: Pinscope (security@pinscope.dev)",
+      "downloadLocation": "git+https://github.com/pq-code-package/mlkem-native@9c2fea3bb17466452ed5296c476bdf5e0e185822",
+      "licenseConcluded": "Apache-2.0 OR ISC OR MIT",
+      "licenseDeclared": "Apache-2.0 OR ISC OR MIT",
+      "copyrightText": "Copyright (c) The mlkem-native project authors",
+      "filesAnalyzed": false,
+      "comment": "ML-KEM-768 (FIPS 203), portable C, in mlkem/; in the firmware only with the post-quantum handshake (CONFIG_PINSCOPE_PQ, pinscope_use_post_quantum() or PINSCOPE_PQ=1)."
+    },
+    {
       "SPDXID": "SPDXRef-platform",
       "name": "Zephyr RTOS",
       "versionInfo": "from the product build (west.yml)",
@@ -86,6 +99,11 @@
       "spdxElementId": "SPDXRef-Pinscope",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-poly1305-donna"
+    },
+    {
+      "spdxElementId": "SPDXRef-Pinscope",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-mlkem-native"
     },
     {
       "spdxElementId": "SPDXRef-Pinscope",

@@ -90,7 +90,7 @@ In your `west.yml`, under `projects`, then `west update`:
 ```yaml
 - name: pinscope
   url: https://github.com/pinscope-dev/pinscope-zephyr
-  revision: v0.2.5
+  revision: v0.3.0
   path: modules/lib/pinscope
 ```
 
@@ -106,6 +106,17 @@ No code: the module turns on what it needs and starts at boot. Messages from
 build says if a setting is missing. For updates, build with sysbuild and
 MCUboot (`SB_CONFIG_BOOTLOADER_MCUBOOT=y`), and sign with your own key
 (`SB_CONFIG_BOOT_SIGNATURE_KEY_FILE`), not MCUboot's published development key.
+
+## Post-quantum handshake (optional)
+
+`CONFIG_PINSCOPE_PQ=y` in `prj.conf` agrees the session keys with X25519 and
+ML-KEM-768 (FIPS 203) together, as browsers now do for HTTPS, so traffic
+recorded today stays closed even if X25519 is broken later. ML-KEM runs on the
+Pinscope thread, whose stack grows to 7 KB for it, and takes about 11 KB from
+`malloc()` while connecting. On a NUCLEO-F429ZI build it adds 9.4 KB of flash
+and 3 KB of RAM. ML-KEM is [mlkem-native](https://github.com/pq-code-package/mlkem-native)
+(Apache-2.0, ISC or MIT), in `mlkem/`. The server still proves who it is with
+X25519.
 
 Documentation: https://pinscope.dev/docs/zephyr
 

@@ -266,6 +266,20 @@ static void task_entry(void *a, void *b, void *c)
     s_task_fn(NULL);
 }
 
+/* ML-KEM runs on the Pinscope thread itself: its stack is made large enough
+ * for it at build time (CONFIG_PINSCOPE_PQ raises CONFIG_PINSCOPE_STACK_SIZE),
+ * rather than on a thread created for the moment, which Zephyr offers only
+ * as an experimental option, and which a fragmented heap could refuse. */
+int ps_port_run_with_stack(void (*fn)(void *), void *arg, uint32_t stack)
+{
+    if (stack > CONFIG_PINSCOPE_STACK_SIZE) {
+        ps_port_logf(PS_LOG_ERROR, "post-quantum handshake: CONFIG_PINSCOPE_STACK_SIZE is below %u", (unsigned)stack);
+        return -1;
+    }
+    fn(arg);
+    return 0;
+}
+
 /* The stack is set at build time (CONFIG_PINSCOPE_STACK_SIZE); the core's
  * wish for one is only checked against it. */
 int ps_port_task_start(void (*fn)(void *), uint32_t stack, uint8_t priority)

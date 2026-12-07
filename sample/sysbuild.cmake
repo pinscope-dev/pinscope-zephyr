@@ -12,6 +12,12 @@ if((BOARD STREQUAL "nrf7002dk" OR PS_SLOT1_EXTERNAL) AND SB_CONFIG_BOOTLOADER_MC
   set(mcuboot_EXTRA_CONF_FILE ${CMAKE_CURRENT_LIST_DIR}/sysbuild/mcuboot_nrf7002dk.conf CACHE INTERNAL "")
 endif()
 
+# Renesas EK-RA8M1 and EK-RA8D1: the boards define no code flash partitions, so
+# MCUboot gets the same layout as the application (boards/ra8x1-partitions.dtsi).
+if((BOARD STREQUAL "ek_ra8m1" OR BOARD STREQUAL "ek_ra8d1") AND SB_CONFIG_BOOTLOADER_MCUBOOT)
+  set(mcuboot_EXTRA_DTC_OVERLAY_FILE ${CMAKE_CURRENT_LIST_DIR}/sysbuild/mcuboot_ra8x1.overlay CACHE INTERNAL "")
+endif()
+
 # W55RP20-EVB-Pico: MCUboot needs the same partition layout as the application.
 if(BOARD STREQUAL "w55rp20_pinscope" AND SB_CONFIG_BOOTLOADER_MCUBOOT)
   set(mcuboot_EXTRA_DTC_OVERLAY_FILE ${CMAKE_CURRENT_LIST_DIR}/sysbuild/mcuboot_w55rp20.overlay CACHE INTERNAL "")

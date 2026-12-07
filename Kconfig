@@ -98,11 +98,25 @@ config PINSCOPE_LOCAL_PORT
 	range 1 65535
 	default 80
 
+config PINSCOPE_PQ
+	bool "Post-quantum handshake (X25519 + ML-KEM-768)"
+	help
+	  Agrees the session keys with X25519 and ML-KEM-768 together (Noise
+	  NKhfs), so that a recording of the connection cannot be decrypted
+	  later by breaking X25519 alone, for example with a quantum computer.
+	  ML-KEM runs on the Pinscope thread, whose stack grows to 7 KB for it
+	  (PINSCOPE_STACK_SIZE), and takes its larger buffers from the heap
+	  (malloc) for the moment of the handshake. The server must offer it
+	  too (pinscope.dev does).
+
 config PINSCOPE_STACK_SIZE
 	int "Stack of the Pinscope thread"
+	default 7168 if PINSCOPE_PQ
 	default 4096
 	help
-	  Measure with the stack/pinscope metric before lowering it.
+	  Measure with the stack/pinscope metric before lowering it. With the
+	  post-quantum handshake ML-KEM runs on this stack and needs about
+	  4.8 KB of it on top of the thread's own.
 
 config PINSCOPE_THREAD_PRIORITY
 	int "Preemptible priority of the Pinscope thread"
