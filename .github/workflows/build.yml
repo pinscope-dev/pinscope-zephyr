@@ -37,6 +37,9 @@ jobs:
           - board: rpi_pico2/rp2350a/m33_0/w/mcuboot
             blobs: hal_infineon
           - board: w55rp20_pinscope
+          - board: w5500_evb_pico2/rp2350a/m33
+          - board: w6100_evb_pico2/rp2350a/m33
+          - board: w6300_evb_pico2/rp2350a/m33
           - board: mps2/an385
             emulator: true
     steps:
