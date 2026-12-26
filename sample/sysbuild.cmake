@@ -29,20 +29,33 @@ if(BOARD STREQUAL "w55rp20_pinscope" AND SB_CONFIG_BOOTLOADER_MCUBOOT)
   set(mcuboot_EXTRA_CONF_FILE "${conf}" CACHE INTERNAL "")
 endif()
 
-# RP2040 boards with MCUboot: one UF2 with MCUboot and the signed application,
-# build/pinscope.uf2, to load with picotool. The application's own zephyr.uf2
-# is not signed, and MCUboot does not start it.
-if(BOARD STREQUAL "w55rp20_pinscope" AND SB_CONFIG_BOOTLOADER_MCUBOOT)
-  add_custom_command(
-    OUTPUT ${CMAKE_BINARY_DIR}/pinscope.uf2
+# WIZnet W5500/W6100/W6300-EVB-Pico2 (RP2350, 2 MB of flash) with MCUboot:
+# both images get the same layout (boards/rp2350-2m-mcuboot.dtsi).
+set(PS_WIZNET_PICO2 w5500_evb_pico2 w6100_evb_pico2 w6300_evb_pico2)
+if(BOARD IN_LIST PS_WIZNET_PICO2 AND SB_CONFIG_BOOTLOADER_MCUBOOT)
+  set(mcuboot_EXTRA_DTC_OVERLAY_FILE ${CMAKE_CURRENT_LIST_DIR}/boards/rp2350-2m-mcuboot.dtsi CACHE INTERNAL "")
+  set(${DEFAULT_IMAGE}_EXTRA_DTC_OVERLAY_FILE ${CMAKE_CURRENT_LIST_DIR}/boards/rp2350-2m-mcuboot-app.overlay CACHE INTERNAL "")
+endif()
+
+# RP2040 and RP2350 boards with MCUboot: one UF2 with MCUboot and the signed
+# application, build/pinscope.uf2, to load with picotool. The application's
+# own zephyr.uf2 is not signed, and MCUboot does not start it.
+if(BOARD STREQUAL "w55rp20_pinscope")
+  set(PS_UF2_FAMILY 0xe48bff56)   # rp2040
+elseif(BOARD IN_LIST PS_WIZNET_PICO2)
+  set(PS_UF2_FAMILY 0xe48bff59)   # rp2350-arm-s
+endif()
+if(PS_UF2_FAMILY AND SB_CONFIG_BOOTLOADER_MCUBOOT)
+  # A target, not a file rule: it runs on every build, so an incremental build
+  # never leaves the previous application in pinscope.uf2.
+  add_custom_target(pinscope_uf2 ALL
     COMMAND ${PYTHON_EXECUTABLE} ${ZEPHYR_BASE}/scripts/build/mergehex.py
             -o ${CMAKE_BINARY_DIR}/pinscope.hex
             ${CMAKE_BINARY_DIR}/mcuboot/zephyr/zephyr.hex
             ${CMAKE_BINARY_DIR}/${DEFAULT_IMAGE}/zephyr/zephyr.signed.hex
-    COMMAND ${PYTHON_EXECUTABLE} ${ZEPHYR_BASE}/scripts/build/uf2conv.py -c -f 0xe48bff56
+    COMMAND ${PYTHON_EXECUTABLE} ${ZEPHYR_BASE}/scripts/build/uf2conv.py -c -f ${PS_UF2_FAMILY}
             -o ${CMAKE_BINARY_DIR}/pinscope.uf2 ${CMAKE_BINARY_DIR}/pinscope.hex
     DEPENDS mcuboot ${DEFAULT_IMAGE}
     COMMENT "Writing pinscope.uf2: MCUboot and the signed application"
   )
-  add_custom_target(pinscope_uf2 ALL DEPENDS ${CMAKE_BINARY_DIR}/pinscope.uf2)
 endif()

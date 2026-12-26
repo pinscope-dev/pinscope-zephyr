@@ -43,7 +43,7 @@ generator, so this build uses a predictable one: for trying, never for a device.
 
 The sample is set up for these; any board with a network works the same way
 (`sample/boards` shows what a board needs). Each one is built on every push;
-the W55RP20 and the ESP32-C6 also run on hardware with updates, rollback and crash reports.
+the WIZnet boards and the ESP32-C6 also run on hardware with updates, rollback and crash reports.
 
 | Board | `-b` | Network | Before building |
 |---|---|---|---|
@@ -59,6 +59,9 @@ the W55RP20 and the ESP32-C6 also run on hardware with updates, rollback and cra
 | NXP FRDM-RW612 | `frdm_rw612` | Ethernet | |
 | Raspberry Pi Pico 2 W | `rpi_pico2/rp2350a/m33_0/w/mcuboot` | WiFi | `west blobs fetch hal_infineon`, WiFi |
 | WIZnet W55RP20-EVB-Pico | `w55rp20_pinscope` | Ethernet | load `build/pinscope.uf2` with `picotool load -v -x` |
+| WIZnet W5500-EVB-Pico2 | `w5500_evb_pico2/rp2350a/m33` | Ethernet | load `build/pinscope.uf2` with `picotool load -v -x` |
+| WIZnet W6100-EVB-Pico2 | `w6100_evb_pico2/rp2350a/m33` | Ethernet | load `build/pinscope.uf2` with `picotool load -v -x` |
+| WIZnet W6300-EVB-Pico2 | `w6300_evb_pico2/rp2350a/m33` | Ethernet | load `build/pinscope.uf2` with `picotool load -v -x` |
 | QEMU (Arm MPS2) | `mps2/an385` | Ethernet | no `--sysbuild`; see above |
 
 WiFi boards take the network from the environment when the build directory is

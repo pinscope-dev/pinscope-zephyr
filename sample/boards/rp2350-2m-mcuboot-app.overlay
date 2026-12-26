@@ -1,0 +1,9 @@
+/* The application's side of rp2350-2m-mcuboot.dtsi: it runs from the first
+ * image slot. */
+#include "rp2350-2m-mcuboot.dtsi"
+
+/ {
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+	};
+};

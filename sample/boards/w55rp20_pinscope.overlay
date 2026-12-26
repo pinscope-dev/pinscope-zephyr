@@ -33,3 +33,8 @@
 		zephyr,code-partition = &slot0_partition;
 	};
 };
+
+/* The RP2040's temperature sensor, for the chip temperature metric. */
+&die_temp {
+	status = "okay";
+};
