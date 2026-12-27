@@ -2,7 +2,7 @@
 
 Remote access, logs, metrics, fatal error reports and MCUboot firmware updates
 for Zephyr devices, over one outbound connection to [Pinscope](https://pinscope.dev).
-About 8.6 KB of RAM, no TLS library. Works behind NAT and on cellular, with no
+About 9.3 KB of RAM, no TLS library. Works behind NAT and on cellular, with no
 open ports.
 
 Featured on [Hackaday](https://hackaday.com/2026/11/27/esp32-remote-access-done-light/) and [CNX Software](https://www.cnx-software.com/2026/11/25/pinscope-a-web-based-remote-access-and-vulnerability-tracking-solution-for-esp32-zephyr-pico-2-w-and-linux-sbcs/).
