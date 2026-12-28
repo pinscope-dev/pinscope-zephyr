@@ -123,6 +123,17 @@ X25519.
 
 Documentation: https://pinscope.dev/docs/zephyr
 
+## Free tools in the browser
+
+No account needed, and your files stay in the browser:
+
+- [Zephyr fatal error decoder](https://pinscope.dev/tools/zephyr-fatal-error-decoder): the
+  registers of a fatal error and zephyr.elf to functions and lines.
+- [Cortex-M HardFault decoder](https://pinscope.dev/tools/cortex-m-hardfault-decoder): CFSR,
+  HFSR and the fault addresses explained.
+- [MCUboot image inspector](https://pinscope.dev/tools/mcuboot-image-inspector) and
+  [flash partition checker](https://pinscope.dev/tools/zephyr-partition-checker).
+
 ## Licence
 
 Source-available: the licence in `LICENSE` allows use in any product, including
